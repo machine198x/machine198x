@@ -1,0 +1,15 @@
+[package]
+name = "machine198x"
+description = "Machine facts more than one 198x tool reads, authored from primary sources: per-region memory wait states, to start with."
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords = ["retro", "emulation", "assembler", "memory-map", "ti-99-4a"]
+categories = ["embedded", "emulators"]
+
+# No dependencies, by design: Asm198x and Emu198x both depend on this crate, and
+# it must not pull anything into either. See ../../AGENTS.md.
+
+[lints]
+workspace = true

@@ -8,9 +8,14 @@ rules.
 
 ## What this is
 
-The `machine198x` crate. Its first job is how each CPU in a multi-CPU machine
-sees shared memory. On the Mega Drive, Z80 `$0000`–`$1FFF` is 68000
-`$A00000`–`$A01FFF`.
+The `machine198x` crate. It holds two kinds of machine fact:
+
+- **Memory timing**: wait states per memory region, so a CPU's clock cycles and
+  memory accesses become a real figure. The TI-99/4A is the first machine
+  (`crates/machine198x/src/ti99_4a.rs`). The Asm198x cycle analyzer reads it.
+- **Memory views** (not built yet): how each CPU in a multi-CPU machine sees
+  shared memory. On the Mega Drive, Z80 `$0000`–`$1FFF` is 68000
+  `$A00000`–`$A01FFF`.
 
 - **Asm198x** reads it to import one CPU's symbols into another CPU's build
   ([asm198x#949](https://github.com/asm198x/asm198x/issues/949)).
@@ -22,17 +27,16 @@ The binding record is
 
 ## Status
 
-Set up, not yet built. The workspace has no crates. Work starts after Asm198x
-records which CPU each section runs on
+Building. The crate has memory timing for the TI-99/4A and is not yet on
+crates.io: the first publish is manual, before Trusted Publishing can be set
+up. Memory views start after Asm198x records which CPU each section runs on
 ([asm198x#948](https://github.com/asm198x/asm198x/issues/948)), because the
 writer ships before the reader.
 
-CI, release and Dependabot workflows arrive with the first crate. Until then
-there is nothing for them to build, and release-plz would have nothing to
-release. Add the family's shared workflows, the `Protect main` ruleset's
-required checks, and the `--rust` pre-commit hook in the same change, as
-`198x/decisions/project-skeleton-standard.md` describes. The first crates.io
-publish is manual, before Trusted Publishing can be set up.
+The family's shared CI, CodeQL, release-plz, release-PR, PR-title, toolchain
+and Dependabot workflows are in `.github/`, as
+`198x/decisions/project-skeleton-standard.md` describes. The `Protect main`
+ruleset should require the checks they run.
 
 ## The constraints to protect
 

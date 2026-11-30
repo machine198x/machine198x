@@ -10,8 +10,7 @@
 # an Emu198x crate; they depend on this.
 [workspace]
 resolver = "2"
-# Becomes ["crates/*"] with the first crate; cargo rejects a glob that matches nothing.
-members = []
+members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
