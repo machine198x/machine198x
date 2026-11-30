@@ -1,0 +1,35 @@
+# machine198x — machine facts that more than one 198x tool reads.
+#
+# Starts with how each CPU in a multi-CPU machine sees shared memory: Asm198x
+# reads it to share symbols between CPUs, Emu198x to show the right symbols in
+# the debugger. See ../decisions/machine-memory-views-get-a-neutral-home.md in
+# the umbrella.
+#
+# The data is authored const Rust with no dependencies, so either end can depend
+# on it without taking on anything else. Nothing here may depend on asm198x or
+# an Emu198x crate; they depend on this.
+[workspace]
+resolver = "2"
+# Becomes ["crates/*"] with the first crate; cargo rejects a glob that matches nothing.
+members = []
+
+[workspace.package]
+edition = "2024"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/machine198x/machine198x"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+unwrap_used = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+split-debuginfo = "unpacked"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
