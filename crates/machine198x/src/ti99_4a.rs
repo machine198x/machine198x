@@ -19,12 +19,18 @@
 //!   (November 1982), in `reference/by-topic/vdp-tms9918/`: the VDP's CPU
 //!   interface has no READY output, and leaves its 2–8 µs VRAM access time to
 //!   software.
+//! - TI drawings 1039330 rev B (the PHP1260 Memory Expansion Card, 1982) and
+//!   1041336 (the sidecar RAM Expansion, Product 156, 1981): each wires READY
+//!   only to a 74LS00 input in its refresh logic, so neither 32K expansion
+//!   holds READY, and expansion RAM costs exactly the interface's 4.
 //!
 //! Devices in `>8000`–`>9FFF` are only partly decoded, so each answers across
 //! its whole 1K block (Technical Data, printed p. 9). The regions follow those
 //! blocks.
 
 use crate::{MemoryTiming, Region, WaitStates};
+
+const EXPANSION: &str = "Technical Data, Figure B (printed p. 13); TI drawings 1039330 sheet 2 and 1041336 sheets 1-2 (READY is an input only)";
 
 const SELECT: &str =
     "Servicing Manual, memory selection logic and READY generation (PDF pp. 43, 49)";
@@ -47,7 +53,8 @@ const fn region(
     }
 }
 
-/// A stock TI-99/4A console, with or without the Peripheral Expansion System.
+/// A stock TI-99/4A console, with or without the Peripheral Expansion System,
+/// and with TI's own 32K memory expansion when one is fitted.
 ///
 /// Console modifications change this table. A common one adds 16-bit RAM on
 /// the CPU's own bus, which takes no wait states.
@@ -66,8 +73,8 @@ pub const MEMORY_TIMING: MemoryTiming = MemoryTiming {
             0x2000,
             0x3FFF,
             "Memory expansion (low)",
-            WaitStates::AtLeast(4),
-            INTERFACE,
+            WaitStates::Exactly(4),
+            EXPANSION,
         ),
         region(
             0x4000,
@@ -116,8 +123,8 @@ pub const MEMORY_TIMING: MemoryTiming = MemoryTiming {
             0xA000,
             0xFFFF,
             "Memory expansion (high)",
-            WaitStates::AtLeast(4),
-            INTERFACE,
+            WaitStates::Exactly(4),
+            EXPANSION,
         ),
     ],
 };
@@ -206,10 +213,31 @@ mod tests {
         );
     }
 
+    /// TI's 32K expansions read READY but never drive it (drawings 1039330
+    /// and 1041336), so both halves of expansion RAM cost exactly 4, while
+    /// devices that do hold READY stay open-ended.
+    #[test]
+    fn expansion_ram_is_bounded_and_slow_devices_are_not() {
+        for address in [0x2000, 0x3FFF, 0xA000, 0xFFFF] {
+            assert_eq!(
+                MEMORY_TIMING.wait_states(address),
+                Some(WaitStates::Exactly(4)),
+                "{address:04X}"
+            );
+        }
+        for address in [0x8400, 0x9000, 0x9800] {
+            assert_eq!(
+                MEMORY_TIMING.wait_states(address),
+                Some(WaitStates::AtLeast(4)),
+                "{address:04X}"
+            );
+        }
+    }
+
     /// The TMS9900 data manual's `C + W·M`, applied to an instruction whose
     /// memory accesses all land in one region: `MOV R1,R2` is 14 cycles and 4
-    /// accesses, so 14 with code and workspace in scratchpad, and at least 30
-    /// in expansion RAM.
+    /// accesses, so 14 with code and workspace in scratchpad, and 30 in
+    /// expansion RAM.
     #[test]
     fn one_region_cost_example() {
         let cost = |address| {

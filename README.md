@@ -8,8 +8,9 @@ Machine facts that more than one tool needs, written once and cited.
 
 **Memory timing.** A CPU datasheet counts clock cycles and memory accesses,
 but what each access costs depends on the machine. On the TI-99/4A, console
-ROM and scratchpad RAM take no wait states, and everything else takes at least
-4 through the console's 16-to-8-bit interface. `machine198x::ti99_4a` records
+ROM and scratchpad RAM take no wait states, expansion RAM and the VDP take 4
+through the console's 16-to-8-bit interface, and sound, speech, GROM and
+cartridges take at least 4, since those devices can stretch an access. `machine198x::ti99_4a` records
 each region, citing TI's own manuals.
 
 **Memory views** (not built yet). Some machines have more than one CPU, and each CPU can see the same memory at a
