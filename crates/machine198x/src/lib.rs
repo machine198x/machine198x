@@ -120,3 +120,56 @@ impl MemoryTiming {
             .try_fold(0, |most, max| max.map(|m| most.max(m)))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn r(start: u32, end: u32, wait_states: WaitStates) -> Region {
+        Region {
+            start,
+            end,
+            name: "test",
+            wait_states,
+            source: "test",
+        }
+    }
+
+    /// A test map, leaked so it lives as long as a real table.
+    fn map(regions: Vec<Region>) -> MemoryTiming {
+        MemoryTiming {
+            machine: "test",
+            configuration: "test",
+            regions: Vec::leak(regions),
+        }
+    }
+
+    #[test]
+    fn wait_state_bounds() {
+        assert_eq!(WaitStates::Exactly(3).min(), 3);
+        assert_eq!(WaitStates::Exactly(3).max(), Some(3));
+        assert_eq!(WaitStates::AtLeast(4).min(), 4);
+        assert_eq!(WaitStates::AtLeast(4).max(), None);
+    }
+
+    /// A machine whose every region is bounded has a finite worst case, and
+    /// one open-ended region makes the whole map open-ended.
+    #[test]
+    fn most_is_bounded_only_when_every_region_is() {
+        let bounded = map(vec![
+            r(0, 9, WaitStates::Exactly(2)),
+            r(10, 19, WaitStates::Exactly(5)),
+        ]);
+        assert_eq!((bounded.fewest(), bounded.most()), (2, Some(5)));
+        let open = map(vec![
+            r(0, 9, WaitStates::Exactly(2)),
+            r(10, 19, WaitStates::AtLeast(1)),
+        ]);
+        assert_eq!((open.fewest(), open.most()), (1, None));
+        let empty = map(Vec::new());
+        assert_eq!(
+            (empty.fewest(), empty.most(), empty.region(0)),
+            (0, Some(0), None)
+        );
+    }
+}
