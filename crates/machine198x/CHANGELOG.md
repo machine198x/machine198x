@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/machine198x/machine198x/compare/machine198x-v0.1.1...machine198x-v0.1.2) - 2026-12-01
+
+### Added
+
+- record that Intellivision memory never makes the CPU wait
+
 ## [0.1.1](https://github.com/machine198x/machine198x/compare/machine198x-v0.1.0...machine198x-v0.1.1) - 2026-11-30
 
 ### Fixed
