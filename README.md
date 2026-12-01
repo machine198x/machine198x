@@ -20,7 +20,9 @@ display and the blitter, which can lock it out with no documented limit.
 `machine198x::amiga500` gives two tables: any display and DMA, where those
 accesses have no upper bound, and a quiet bus (at most four low-resolution
 bitplanes, blitter and Copper idle), where each waits 0 to 3 clocks, from the
-Hardware Reference Manual's slot allocation and the A500's own manuals.
+Hardware Reference Manual's slot allocation and the A500's own manuals. Both
+assume Commodore's A590 for fast RAM, which waits 0 or 1 clock whatever DMA
+is doing.
 
 **Memory views** (not built yet). Some machines have more than one CPU, and each CPU can see the same memory at a
 different address. On the Sega Mega Drive, the Z80's RAM at `$0000`–`$1FFF` is
