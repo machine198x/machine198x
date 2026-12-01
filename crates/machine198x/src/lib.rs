@@ -18,6 +18,7 @@
 //! assert_eq!(timing.wait_states(0x8300), Some(WaitStates::Exactly(0)));
 //! ```
 
+pub mod amiga500;
 pub mod intellivision;
 pub mod ti99_4a;
 
@@ -30,6 +31,9 @@ pub enum WaitStates {
     /// This many from the machine, plus any a device adds by holding the CPU's
     /// ready line. There is no documented upper bound.
     AtLeast(u8),
+    /// From the first to the second, depending on timing the program cannot
+    /// see, such as where a bus cycle falls against another chip's clock.
+    Between(u8, u8),
 }
 
 impl WaitStates {
@@ -37,7 +41,7 @@ impl WaitStates {
     #[must_use]
     pub const fn min(self) -> u8 {
         match self {
-            WaitStates::Exactly(n) | WaitStates::AtLeast(n) => n,
+            WaitStates::Exactly(n) | WaitStates::AtLeast(n) | WaitStates::Between(n, _) => n,
         }
     }
 
@@ -45,7 +49,7 @@ impl WaitStates {
     #[must_use]
     pub const fn max(self) -> Option<u8> {
         match self {
-            WaitStates::Exactly(n) => Some(n),
+            WaitStates::Exactly(n) | WaitStates::Between(_, n) => Some(n),
             WaitStates::AtLeast(_) => None,
         }
     }
@@ -151,6 +155,8 @@ mod tests {
         assert_eq!(WaitStates::Exactly(3).max(), Some(3));
         assert_eq!(WaitStates::AtLeast(4).min(), 4);
         assert_eq!(WaitStates::AtLeast(4).max(), None);
+        assert_eq!(WaitStates::Between(1, 3).min(), 1);
+        assert_eq!(WaitStates::Between(1, 3).max(), Some(3));
     }
 
     /// A machine whose every region is bounded has a finite worst case, and
