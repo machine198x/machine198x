@@ -154,6 +154,23 @@ mod tests {
         }
     }
 
+    /// Chip RAM, the `$C00000` memory and the custom registers take the
+    /// chip-bus figure; expansion memory and auto-config space the expansion
+    /// figure; everything else is open-ended in both configurations.
+    #[test]
+    fn regions_sit_on_the_bus_their_sources_give() {
+        let chip = WaitStates::Exactly(7);
+        let expansion = WaitStates::Exactly(9);
+        for r in regions((chip, "chip"), (expansion, "expansion")) {
+            let expected = match r.name {
+                "Chip RAM" | "Internal expansion (\"slow\") memory" | "Chip registers" => chip,
+                "Expansion memory (auto-config)" | "Auto-config space" => expansion,
+                _ => WaitStates::AtLeast(0),
+            };
+            assert_eq!(r.wait_states, expected, "{}", r.name);
+        }
+    }
+
     /// The two configurations differ only on the chip bus and expansion.
     #[test]
     fn the_quiet_bus_bounds_the_chip_bus_and_expansion() {
