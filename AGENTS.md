@@ -11,8 +11,9 @@ rules.
 The `machine198x` crate. It holds two kinds of machine fact:
 
 - **Memory timing**: wait states per memory region, so a CPU's clock cycles and
-  memory accesses become a real figure. The TI-99/4A is the first machine
-  (`crates/machine198x/src/ti99_4a.rs`). The Asm198x cycle analyzer reads it.
+  memory accesses become a real figure, for the TI-99/4A, the Intellivision
+  and the Amiga 500 (`crates/machine198x/src/`). The Asm198x cycle analyzer
+  reads it.
 - **Memory views** (not built yet): how each CPU in a multi-CPU machine sees
   shared memory. On the Mega Drive, Z80 `$0000`–`$1FFF` is 68000
   `$A00000`–`$A01FFF`.
@@ -27,9 +28,8 @@ The binding record is
 
 ## Status
 
-Building. The crate has memory timing for the TI-99/4A and is not yet on
-crates.io: the first publish is manual, before Trusted Publishing can be set
-up. Memory views start after Asm198x records which CPU each section runs on
+Building. The crate has memory timing for the TI-99/4A, the Intellivision
+and the Amiga 500, and is on crates.io. Memory views start after Asm198x records which CPU each section runs on
 ([asm198x#948](https://github.com/asm198x/asm198x/issues/948)), because the
 writer ships before the reader.
 

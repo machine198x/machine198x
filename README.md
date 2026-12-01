@@ -15,6 +15,13 @@ each region, citing TI's own manuals. On the Intellivision, Mattel ties the
 CPU's wait line high, so no access waits; `machine198x::intellivision` records
 that from both of Mattel's logic board schematics.
 
+On the Amiga 500, the 68000 shares chip RAM and the custom registers with the
+display and the blitter, which can lock it out with no documented limit.
+`machine198x::amiga500` gives two tables: any display and DMA, where those
+accesses have no upper bound, and a quiet bus (at most four low-resolution
+bitplanes, blitter and Copper idle), where each waits 0 to 3 clocks, from the
+Hardware Reference Manual's slot allocation and the A500's own manuals.
+
 **Memory views** (not built yet). Some machines have more than one CPU, and each CPU can see the same memory at a
 different address. On the Sega Mega Drive, the Z80's RAM at `$0000`–`$1FFF` is
 at `$A00000`–`$A01FFF` to the 68000.
