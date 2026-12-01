@@ -2,7 +2,7 @@
 
 Machine facts that more than one tool needs, written once and cited.
 
-**Status:** building. Not yet published to crates.io.
+**Status:** building. Published to crates.io as `machine198x`.
 
 ## What it holds
 
@@ -11,7 +11,9 @@ but what each access costs depends on the machine. On the TI-99/4A, console
 ROM and scratchpad RAM take no wait states, expansion RAM and the VDP take 4
 through the console's 16-to-8-bit interface, and sound, speech, GROM and
 cartridges take at least 4, since those devices can stretch an access. `machine198x::ti99_4a` records
-each region, citing TI's own manuals.
+each region, citing TI's own manuals. On the Intellivision, Mattel ties the
+CPU's wait line high, so no access waits; `machine198x::intellivision` records
+that from both of Mattel's logic board schematics.
 
 **Memory views** (not built yet). Some machines have more than one CPU, and each CPU can see the same memory at a
 different address. On the Sega Mega Drive, the Z80's RAM at `$0000`–`$1FFF` is

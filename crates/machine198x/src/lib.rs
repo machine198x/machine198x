@@ -18,6 +18,7 @@
 //! assert_eq!(timing.wait_states(0x8300), Some(WaitStates::Exactly(0)));
 //! ```
 
+pub mod intellivision;
 pub mod ti99_4a;
 
 /// Wait states per memory access in one region.
