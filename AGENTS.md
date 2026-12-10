@@ -3,7 +3,7 @@
 > Read [`PRINCIPLES.md`](PRINCIPLES.md) first. [`MANIFESTO.md`](MANIFESTO.md) is why the project exists.
 
 Machine facts that more than one 198x tool reads. See
-the umbrella's project context (private; not part of this repository) for umbrella context and cross-project
+the 198x family's shared project context (private; not part of this repository) for family-wide context and cross-project
 rules.
 
 ## What this is
@@ -24,7 +24,7 @@ The `machine198x` crate. It holds two kinds of machine fact:
   symbols ([debug198x#13](https://github.com/debug198x/debug198x/issues/13)).
 
 The binding record is
-the umbrella's decision *Machine memory views get a neutral home: Machine198x* (private; not part of this repository).
+the 198x family's decision *Machine memory views get a neutral home: Machine198x* (private; not part of this repository).
 
 ## Status
 
@@ -35,7 +35,7 @@ writer ships before the reader.
 
 The family's shared CI, CodeQL, release-plz, release-PR, PR-title, toolchain
 and Dependabot workflows are in `.github/`, as
-the umbrella's decision *198x standard project skeleton* (private; not part of this repository) describes. The `Protect main`
+the 198x family's decision *198x standard project skeleton* (private; not part of this repository) describes. The `Protect main`
 ruleset should require the checks they run.
 
 ## The constraints to protect
@@ -51,4 +51,4 @@ ruleset should require the checks they run.
 ## Naming
 
 `machine198x`, org-prefixed like every published crate in the family. See
-the umbrella's decision *Published crates carry their org as a prefix* (private; not part of this repository).
+the 198x family's decision *Published crates carry their org as a prefix* (private; not part of this repository).
