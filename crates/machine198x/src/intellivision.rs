@@ -13,13 +13,12 @@
 //!
 //! Sources:
 //!
-//! - General Instrument, *CP-1600 Microprocessor User's Manual* (May 1975),
-//!   in `reference/by-topic/cpu-cp1610/`: BDRDY and BUSRQ.
-//! - Mattel Electronics, *Service Manual, Model 2609* (1981), in
-//!   `reference/by-system/mattel-intellivision/`: the original Master
+//! - General Instrument, *CP-1600 Microprocessor User's Manual* (May 1975):
+//!   BDRDY and BUSRQ.
+//! - Mattel Electronics, *Service Manual, Model 2609* (1981): the original Master
 //!   Component's logic board schematic, Figure 7-2 (PDF p. 45), with BDRDY
 //!   (U1 pin 33) tied to +5 V.
-//! - Mattel, *Intellivision II Service Manual* (1982), in the same folder: its
+//! - Mattel, *Intellivision II Service Manual* (1982): its
 //!   logic board schematic, Figure 8 (PDF p. 27), wired the same way.
 
 use crate::{MemoryTiming, Region, WaitStates};

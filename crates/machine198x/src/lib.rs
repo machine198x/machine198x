@@ -1,7 +1,7 @@
 //! Machine facts that more than one 198x tool reads.
 //!
-//! Every fact here is authored from a primary source in the umbrella
-//! `reference/` library and cites it. Emulator code is something to check
+//! Every fact here is authored from a published primary source and
+//! cites it. Emulator code is something to check
 //! against this crate, never a source for it.
 //!
 //! The first fact is **memory timing**: how many wait states a CPU spends on a
@@ -83,7 +83,7 @@ impl Region {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub struct MemoryTiming {
-    /// The machine, by its slug in the `reference/by-system/` library.
+    /// The machine, by the family's slug for it.
     pub machine: &'static str,
     /// The configuration this table describes.
     pub configuration: &'static str,

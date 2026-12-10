@@ -26,12 +26,12 @@
 //! access, and it is not part of this table. Other boards are not covered.
 //!
 //! The 8520 CIAs sync each access to the 68000's E clock; the MC68000
-//! manual's Appendix B gives the bounds, and the copy in `reference/` lacks
+//! manual's Appendix B gives the bounds, and the copy we hold lacks
 //! it, so CIA accesses have no upper bound in either configuration. Nothing
 //! in the sources gives the timing of the ROM or the real-time clock, nor of
 //! the reserved ranges.
 //!
-//! Sources, in `reference/by-system/commodore-amiga/` unless noted:
+//! Sources:
 //!
 //! - *Amiga Hardware Reference Manual* (1985), pp. 188–192: DMA priorities,
 //!   the 68000's share of the slots, and what bitplane and blitter DMA take.
@@ -50,7 +50,7 @@
 //!   `$C00000` memory on the A500 is locked out by the custom chips; the decode
 //!   equations (p. 229), which put the 8520s on VPA at `$A00000`–`$BFFFFF`.
 //! - Motorola, *MC68000 8-/16-/32-Bit Microprocessors User's Manual*, ninth
-//!   edition, in `reference/by-topic/cpu-68000/`: E is ten clocks a period
+//!   edition: E is ten clocks a period
 //!   (§3.7), and a wait state is one clock (§5.1.2).
 
 use crate::{MemoryTiming, Region, WaitStates};

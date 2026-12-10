@@ -6,7 +6,7 @@
 //! holds the CPU's READY line low until both are done: 4 wait states. A slow
 //! device can hold READY low for longer.
 //!
-//! Sources, in `reference/by-system/ti-99-4a/`:
+//! Sources:
 //!
 //! - TI, *Home Computer Servicing Manual* (October 1983): memory selection
 //!   logic (PDF p. 43), READY generation (PDF p. 49), GROM READY (PDF p. 59),
@@ -16,7 +16,7 @@
 //!   devices (printed p. 9), and Figure B, *I/O Read Timing* (printed p. 13),
 //!   which labels clock cycles 2 to 5 of a multiplexed access as wait states.
 //! - TI, *TMS9918A/TMS9928A/TMS9929A Video Display Processors Data Manual*
-//!   (November 1982), in `reference/by-topic/vdp-tms9918/`: the VDP's CPU
+//!   (November 1982): the VDP's CPU
 //!   interface has no READY output, and leaves its 2–8 µs VRAM access time to
 //!   software.
 //! - TI drawings 1039330 rev B (the PHP1260 Memory Expansion Card, 1982) and
