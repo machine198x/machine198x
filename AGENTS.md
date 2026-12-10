@@ -40,7 +40,7 @@ ruleset should require the checks they run.
 
 ## The constraints to protect
 
-- **Authored, not extracted.** Every fact cites a published source by name (title, publisher or author, year, page or section), found in the project's private reference library or the umbrella's syntheses (private; neither is ever cited by path).
+- **Authored, not extracted.** Every fact cites a published source by name (title, publisher or author, year, page or section), held in the project's private reference library, which is never cited by path. The project's own syntheses are working notes, not a source to cite.
   Emulator code is something to check against this crate, never a source for it.
 - **Zero dependencies.** Const Rust data, as `mediaspec198x` does it.
 - **Grow only on demand.** A new kind of machine fact comes in when a consumer
