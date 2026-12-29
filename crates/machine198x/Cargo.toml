@@ -1,6 +1,6 @@
 [package]
 name = "machine198x"
-description = "Machine facts more than one 198x tool reads, authored from primary sources: per-region memory wait states, to start with."
+description = "Machine facts more than one 198x tool reads, authored from primary sources: memory wait states, and how CPUs that share memory each see it."
 version = "0.1.3"
 edition.workspace = true
 license.workspace = true

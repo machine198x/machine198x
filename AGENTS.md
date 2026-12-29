@@ -14,9 +14,9 @@ The `machine198x` crate. It holds two kinds of machine fact:
   memory accesses become a real figure, for the TI-99/4A, the Intellivision
   and the Amiga 500 (`crates/machine198x/src/`). The Asm198x cycle analyzer
   reads it.
-- **Memory views** (not built yet): how each CPU in a multi-CPU machine sees
+- **Memory views**: how each CPU in a multi-CPU machine sees
   shared memory. On the Mega Drive, Z80 `$0000`–`$1FFF` is 68000
-  `$A00000`–`$A01FFF`.
+  `$A00000`–`$A01FFF`. The Mega Drive is the only one so far.
 
 - **Asm198x** reads it to import one CPU's symbols into another CPU's build
   ([asm198x#949](https://github.com/asm198x/asm198x/issues/949)).
@@ -29,9 +29,7 @@ the 198x family's decision *Machine memory views get a neutral home: Machine198x
 ## Status
 
 Building. The crate has memory timing for the TI-99/4A, the Intellivision
-and the Amiga 500, and is on crates.io. Memory views start after Asm198x records which CPU each section runs on
-([asm198x#948](https://github.com/asm198x/asm198x/issues/948)), because the
-writer ships before the reader.
+and the Amiga 500, memory views for the Mega Drive, and is on crates.io.
 
 The family's shared CI, CodeQL, release-plz, release-PR, PR-title, toolchain
 and Dependabot workflows are in `.github/`, as
@@ -45,8 +43,9 @@ ruleset should require the checks they run.
 - **Zero dependencies.** Const Rust data, as `mediaspec198x` does it.
 - **Grow only on demand.** A new kind of machine fact comes in when a consumer
   needs it.
-- **No dependency on `isa198x`.** How a CPU is identified within a machine is
-  still open; answer it without depending on another crate.
+- **No dependency on `isa198x`.** A CPU is identified within its machine by the
+  processor's own name in lower case, such as `z80`. A machine with two the same
+  will need longer names.
 
 ## Naming
 
