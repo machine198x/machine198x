@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4](https://github.com/machine198x/machine198x/compare/machine198x-v0.1.3...machine198x-v0.1.4) - 2026-12-29
+
+### Added
+
+- record where the Mega Drive's 68000 and Z80 see shared memory
+
 ## [0.1.3](https://github.com/machine198x/machine198x/compare/machine198x-v0.1.2...machine198x-v0.1.3) - 2026-12-01
 
 ### Added
