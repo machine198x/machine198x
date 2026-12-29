@@ -24,13 +24,13 @@ Hardware Reference Manual's slot allocation and the A500's own manuals. Both
 assume Commodore's A590 for fast RAM, which waits 0 or 1 clock whatever DMA
 is doing.
 
-**Memory views** (not built yet). Some machines have more than one CPU, and each CPU can see the same memory at a
+**Memory views.** Some machines have more than one CPU, and each CPU can see the same memory at a
 different address. On the Sega Mega Drive, the Z80's RAM at `$0000`–`$1FFF` is
-at `$A00000`–`$A01FFF` to the 68000.
+at `$A00000`–`$A01FFF` to the 68000. `machine198x::mega_drive` translates
+between the two, from Sega's *Genesis Software Manual*. Memory that a program
+can move, such as the Z80's window onto the cartridge, isn't in the table.
 
-`machine198x` will also describe, for each machine, which CPUs it has and how each
-one sees shared memory. Every fact cites a primary source. The crate will have
-no dependencies.
+Every fact cites a primary source, and the crate has no dependencies.
 
 ## Who reads it
 
